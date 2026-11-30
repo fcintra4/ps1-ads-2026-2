@@ -54,6 +54,10 @@ public class UserService {
         return repository.existsById(id);
     }
 
+    public void deleteById(Long id) {
+        repository.deleteById(id);
+    }
+
     public Optional<User> authenticate(LoginRequest request) {
         String usernameOrEmail = request.usernameOrEmail().strip();
         return repository.findByUsernameOrEmail(usernameOrEmail, usernameOrEmail)
